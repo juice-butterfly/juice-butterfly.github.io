@@ -1,0 +1,110 @@
+(()=>{
+const $=q=>document.querySelector(q), many=q=>[...document.querySelectorAll(q)]
+const storage={get(k){try{return localStorage.getItem(k)}catch{}},put(k,v){try{localStorage.setItem(k,v)}catch{}}}
+function theme(dark){
+ document.documentElement.dataset.theme=dark?'dark':'light'
+ $('#theme').textContent=dark?'☀':'☾'
+}
+theme(storage.get('theme')==='dark')
+$('#theme').onclick=()=>{theme(document.documentElement.dataset.theme!=='dark');storage.put('theme',document.documentElement.dataset.theme)}
+const menu=$('#menu'),cv=$('#cv'),burger=$('#burger')
+function navOpen(on){menu.classList.toggle('open',on);burger.setAttribute('aria-expanded',on)}
+burger.onclick=()=>navOpen(!menu.classList.contains('open'))
+document.addEventListener('click',e=>{if(!burger.contains(e.target))navOpen(false);if(!cv.contains(e.target))cv.open=false})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){navOpen(false);cv.open=false}})
+const up=document.createElement('a')
+const archive=document.body.classList.contains('archive')
+up.id='up';up.href='#';up.setAttribute('aria-label','返回顶部');up.innerHTML='<img alt="" src="'+(archive?'../':'')+'assets/favicon.svg">';document.body.append(up)
+const navigation=many('#menu a')
+function scrollState(){
+ up.hidden=scrollY<550
+ const current=archive?3:navigation.reduce((n,a,i)=>$(a.hash).getBoundingClientRect().top<innerHeight*.36?i:n,0)
+ navigation.forEach((a,i)=>a.classList.toggle('active',i===(!archive&&innerHeight+scrollY>=document.documentElement.scrollHeight-5?5:current)))
+}
+scrollState();addEventListener('scroll',scrollState,{passive:true});addEventListener('resize',scrollState)
+if(archive)return
+const aliases={about:'about',awards:'experience',orgs:'experience',lessons:'life',ideas:'life','monetary-finance-rates':'work'}
+function legacy(){
+ const id=location.hash.slice(1),old={'career-planner':'zhiyin','metabolic-guardian':'khb',rainproof:'rainproof',xuanjige:'xuanji'}
+ if(Object.hasOwn(old,id))location.replace('portfolio/index.html#'+old[id])
+ else if(Object.hasOwn(aliases,id))document.getElementById(aliases[id]).scrollIntoView()
+}
+legacy();addEventListener('hashchange',legacy)
+let fact=0
+$('#cat').onclick=()=>{
+ const o=$('output')
+ o.textContent=['我想做一只会记会议纪要的猫。','《守灯须知》的老宅，有冬天和夏天。','拍第一部 AI 短片时，我先用五秒镜头试了试成本。'][fact++%3]
+ o.hidden=false;clearTimeout(o.timer);o.timer=setTimeout(()=>o.hidden=true,4500)
+}
+const tiles=many('.tile'),filters=many('.filters button')
+filters.forEach((b,i)=>b.onclick=()=>{
+ filters.forEach(x=>x.setAttribute('aria-pressed',x===b))
+ tiles.forEach(t=>t.hidden=i!==0&&Number(t.dataset.group)!==i-1)
+ $('.gallery').classList.toggle('filtered',!!i)
+})
+const dialog=$('#preview'),pane=$('#pane'),photos=many('[data-photo]')
+let list=[],at=0,album=false
+function show(offset=0){
+ at=(at+offset+list.length)%list.length
+ const row=list[at]
+ pane.classList.toggle('photo',album)
+ if(album){
+  const img=row.querySelector('img')
+  pane.innerHTML='<img src="'+img.src+'" alt="'+img.alt+'"><p>'+img.alt+'</p>'
+ }else{
+  const p=projects[row.dataset.i]
+  pane.innerHTML='<div class="pic">'+(p.images.length?'<a target="_blank" rel="noopener"><img alt="'+p.name+'截图">查看原图 ↗</a>':p.chart)+'</div><div><small>'+p.name+' / '+p.role+'</small><h2>'+p.title+'</h2><p>'+p.lead+'</p><b>'+p.result+'</b><div class="poplinks"><a href="portfolio/index.html#'+p.id+'">完整复盘 ↗</a>'+p.links.map(([t,url])=>'<a target="_blank" rel="noopener" href="'+url+'">'+t+'</a>').join('')+'</div></div>'
+  const box=$('.pic')
+  p.images.forEach((file,i)=>{
+   const b=document.createElement('button')
+   b.textContent=i+1;b.hidden=p.images.length<2;b.setAttribute('aria-label','截图 '+(i+1))
+   b.onclick=()=>{many('.pic button').forEach(t=>t.classList.toggle('active',t===b));$('.pic img').src=$('.pic a').href='portfolio/'+file}
+   box.append(b);if(!i)b.click()
+  })
+ }
+ dialog.scrollTop=0
+ if(!dialog.open)dialog.showModal()
+}
+for(const row of [...photos,...tiles])row.onclick=e=>{
+ if(e.ctrlKey||e.metaKey)return
+ e.preventDefault();album=photos.includes(row);list=album?photos:tiles.filter(t=>!t.hidden);at=list.indexOf(row);show()
+}
+$('.close').onclick=()=>dialog.close();$('#prev').onclick=()=>show(-1);$('#next').onclick=()=>show(1)
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+dialog.onkeydown=e=>{if(e.key==='ArrowRight')show(1);if(e.key==='ArrowLeft')show(-1)}
+const deck=[
+['需求访谈','志愿者离开现场后很难补拍。我把首版重点从自动剪辑移到拍摄前，让志愿者出发时就带上一页拍摄单。','warm'],
+['流程设计','同一篇活动回顾要发七个平台。我把它们排成七栏，缺英文稿的三栏先停下，最后由运营人员确认发送。','zhuowei'],
+['产品取舍','比直接取中位数还不准的预测，能帮制片人做决定吗？我建议暂停预测，把精力花在能回查的诊断上。','manju'],
+['独立开发','同专业不同年级，必修课可能不一样。我给职引保留了每一届的培养方案。','zhiyin'],
+['模型评测','200 条用例检查计算，6 项标准评估解读。','xuanji'],
+['数据整理','一份公告里藏着多个岗位。我把公告按职位拆开，再把每条岗位链接回原文。','jinyuan'],
+['风险管理','共享资金池仿真里，40% 总仓方案收益更高。我选了 35%，给节前保证金上调留出空间。','zhengxin'],
+['保险产品','雨量达标但三路读数差异很大，该怎么办？我设计了异常判断规则，让复核人能查到每笔赔付的依据。','rainproof'],
+['模拟验证','9 条模拟路径，把一年的随访放进几分钟的路演。','khb'],
+['窗边的小猫','首页的蓝色，取自这只猫窗外的天空。','top'],
+['短片创作','粗剪时，两个人一路走着，却看不出这段路为什么重要。后来我让妻子在结尾接过了旁白。','film'],
+['游戏与校园','我参与组织了中南财大站的造岛活动，也做了一座自己的小岛。冬夜过去，院子里就到了夏天。','shoudeng']];
+const series=['PRODUCT','TECHNOLOGY','FINANCE','LIFE'],colors=['#a4dfd7','#add2f8','#c6c5f8','#ffcf98'],icons=['✧','⌘','◈','♡']
+const card=$('#card')
+let seen=[]
+try{seen=Array.from(new Set(JSON.parse(storage.get('juice-deck')||'[]').filter(i=>deck[i])))}catch{}
+function route(k){return k==='top'?'#top':'portfolio/index.html#'+k}
+function render(i){
+ const [name,body,id]=deck[i],g=Math.floor(i/3)
+ card.style.setProperty('--tint',colors[g]);card.classList.remove('flipped')
+ card.innerHTML='<span><small>'+series[g]+' / '+String(i+1).padStart(2,'0')+'</small><i>'+icons[g]+'</i><strong>'+name+'</strong>点击翻面 ↻</span><span><strong>'+name+'</strong>'+body+'<small>返回正面 ↻</small></span>'
+ $('#story').href=route(id);$('#story').textContent=id==='top'?'回到窗边 ↑':'读完整案例 ↗'
+ $('#found').textContent=seen.length===12?'🐾 集齐啦！小猫在窗边等你。':'已发现 '+seen.length+' / 12'
+ $('#draw').textContent=seen.length===12?'重新洗牌 ↻':'随机抽一张 ✦'
+}
+$('#stack').onclick=$('#draw').onclick=()=>{
+ if(seen.length===12)seen=[]
+ const left=deck.map((_,i)=>i).filter(i=>!seen.includes(i))
+ seen.push(left[Math.floor(Math.random()*left.length)])
+ storage.put('juice-deck',JSON.stringify(seen));render(seen.at(-1))
+}
+card.onclick=()=>card.classList.toggle('flipped')
+if(!seen.length)$('#draw').click();else render(seen.at(-1))
+$('#collection div').innerHTML=deck.map(([n,p,k])=>'<section><h3>'+n+'</h3><p>'+p+'</p><a href="'+route(k)+'">去看看 ↗</a></section>').join('')
+})()
