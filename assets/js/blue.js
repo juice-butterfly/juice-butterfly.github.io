@@ -23,7 +23,7 @@ function scrollState(){
 }
 scrollState();addEventListener('scroll',scrollState,{passive:true});addEventListener('resize',scrollState)
 if(archive)return
-const aliases={about:'about',awards:'experience',orgs:'experience',lessons:'life',ideas:'life','monetary-finance-rates':'work'}
+const aliases={about:'about',orgs:'experience',lessons:'life',ideas:'life','monetary-finance-rates':'work'}
 function legacy(){
  const id=location.hash.slice(1),old={'career-planner':'zhiyin','metabolic-guardian':'khb',rainproof:'rainproof',xuanjige:'xuanji'}
  if(Object.hasOwn(old,id))location.replace('portfolio/index.html#'+old[id])
@@ -47,13 +47,16 @@ let list=[],at=0,album=false
 function show(offset=0){
  at=(at+offset+list.length)%list.length
  const row=list[at]
+ $('#counter').textContent=(album?'相册':'作品')+'　'+(at+1)+' / '+list.length
+ $('#quick').replaceChildren()
  pane.classList.toggle('photo',album)
  if(album){
   const img=row.querySelector('img')
   pane.innerHTML='<img src="'+img.src+'" alt="'+img.alt+'"><p>'+img.alt+'</p>'
  }else{
   const p=projects[row.dataset.i]
-  pane.innerHTML='<div class="pic">'+(p.images.length?'<a target="_blank" rel="noopener"><img alt="'+p.name+'截图">查看原图 ↗</a>':p.chart)+'</div><div><small>'+p.name+' / '+p.role+'</small><h2>'+p.title+'</h2><p>'+p.lead+'</p><b>'+p.result+'</b><div class="poplinks"><a href="portfolio/index.html#'+p.id+'">完整复盘 ↗</a>'+p.links.map(([t,url])=>'<a target="_blank" rel="noopener" href="'+url+'">'+t+'</a>').join('')+'</div></div>'
+  pane.innerHTML='<div class="pic">'+(p.images.length?'<a target="_blank" rel="noopener"><img alt="'+p.name+'截图">查看原图 ↗</a>':p.chart)+'</div><div><h2>'+p.name+'</h2><div class="kind">'+p.title+'</div><p>'+p.lead+'</p><p>'+p.how+'</p><p class="personal">'+p.contribution+'</p><b>'+p.result+'</b><div class="poplinks"><a href="portfolio/index.html#'+p.id+'">作品详情 ↗</a>'+p.links.map(([t,url])=>'<a target="_blank" rel="noopener" href="'+url+'">'+t+'</a>').join('')+'</div></div>'
+  $('#quick').append($('.poplinks'))
   const box=$('.pic')
   p.images.forEach((file,i)=>{
    const b=document.createElement('button')
@@ -62,8 +65,9 @@ function show(offset=0){
    box.append(b);if(!i)b.click()
   })
  }
- dialog.scrollTop=0
+ pane.scrollTop=0;dialog.scrollTop=0
  if(!dialog.open)dialog.showModal()
+ pane.scrollTop=0
 }
 for(const row of [...photos,...tiles])row.onclick=e=>{
  if(e.ctrlKey||e.metaKey)return
@@ -72,6 +76,23 @@ for(const row of [...photos,...tiles])row.onclick=e=>{
 $('.close').onclick=()=>dialog.close();$('#prev').onclick=()=>show(-1);$('#next').onclick=()=>show(1)
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 dialog.onkeydown=e=>{if(e.key==='ArrowRight')show(1);if(e.key==='ArrowLeft')show(-1)}
+let gesture
+dialog.addEventListener('touchstart',e=>{
+ const t=e.touches[0]
+ gesture=e.touches.length===1?{x:t.clientX,y:t.clientY,top:pane.scrollTop,photo:!!e.target.closest('.pic')}:null
+},{passive:true})
+dialog.addEventListener('touchcancel',()=>{gesture=null})
+dialog.addEventListener('touchend',e=>{
+ if(!gesture||e.touches.length)return
+ const t=e.changedTouches[0],dx=t.clientX-gesture.x,dy=t.clientY-gesture.y
+ if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6){
+  const images=many('.pic button')
+  const step=dx<0?1:-1
+  if(gesture.photo&&images.length>1)images[(images.indexOf($('.pic .active'))+step+images.length)%images.length].click()
+  else show(step)
+ }else if(gesture.top<2&&dy>95&&dy>Math.abs(dx)*1.6)dialog.close()
+ gesture=null
+},{passive:true})
 const deck=[
 ['需求访谈','志愿者离开现场后很难补拍。我把首版重点从自动剪辑移到拍摄前，让志愿者出发时就带上一页拍摄单。','warm'],
 ['流程设计','同一篇活动回顾要发七个平台。我把它们排成七栏，缺英文稿的三栏先停下，最后由运营人员确认发送。','zhuowei'],
@@ -92,19 +113,36 @@ try{seen=Array.from(new Set(JSON.parse(storage.get('juice-deck')||'[]').filter(i
 function route(k){return k==='top'?'#top':'portfolio/index.html#'+k}
 function render(i){
  const [name,body,id]=deck[i],g=Math.floor(i/3)
- card.style.setProperty('--tint',colors[g]);card.classList.remove('flipped')
- card.innerHTML='<span><small>'+series[g]+' / '+String(i+1).padStart(2,'0')+'</small><i>'+icons[g]+'</i><strong>'+name+'</strong>点击翻面 ↻</span><span><strong>'+name+'</strong>'+body+'<small>返回正面 ↻</small></span>'
+ card.style.setProperty('--tint',colors[g]);card.classList.remove('flipped');card.setAttribute('aria-pressed','false');card.setAttribute('aria-label',name+'，点击翻面。'+body)
+ card.innerHTML='<span><small>'+series[g]+' / '+String(i+1).padStart(2,'0')+'</small><img alt="" src="assets/img/card-'+i+'.svg"><strong>'+name+'</strong>点击翻面 ↻</span><span><strong>'+name+'</strong>'+body+'<small>返回正面 ↻</small></span>'
  $('#story').href=route(id);$('#story').textContent=id==='top'?'回到窗边 ↑':'读完整案例 ↗'
  $('#found').textContent=seen.length===12?'🐾 集齐啦！小猫在窗边等你。':'已发现 '+seen.length+' / 12'
  $('#draw').textContent=seen.length===12?'重新洗牌 ↻':'随机抽一张 ✦'
 }
-$('#stack').onclick=$('#draw').onclick=()=>{
+const drawn=$('#drawn'),tray=$('#tray'),game=$('.game')
+drawn.addEventListener('close',()=>game.append(tray))
+$('.dismiss').onclick=()=>drawn.close()
+drawn.onclick=e=>{if(e.target===drawn)drawn.close()}
+function draw(){
  if(seen.length===12)seen=[]
  const left=deck.map((_,i)=>i).filter(i=>!seen.includes(i))
  seen.push(left[Math.floor(Math.random()*left.length)])
  storage.put('juice-deck',JSON.stringify(seen));render(seen.at(-1))
 }
-card.onclick=()=>card.classList.toggle('flipped')
-if(!seen.length)$('#draw').click();else render(seen.at(-1))
-$('#collection div').innerHTML=deck.map(([n,p,k])=>'<section><h3>'+n+'</h3><p>'+p+'</p><a href="'+route(k)+'">去看看 ↗</a></section>').join('')
+function deal(){
+ draw()
+ if(matchMedia('(max-width:720px)').matches&&!drawn.open){
+  $('#slot').append(tray)
+  drawn.showModal()
+ }
+ $('#again').textContent=seen.length===12?'🐾 集齐啦，重新洗牌 ↻':'再抽一张　'+seen.length+' / 12'
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  card.animate([{transform:'translate(-25px,16px) rotate(-10deg) scale(.87)',opacity:.35},{transform:'none',opacity:1}],{duration:360,easing:'ease-out'})
+}
+$('#stack').onclick=$('#draw').onclick=$('#again').onclick=deal
+card.onclick=()=>card.setAttribute('aria-pressed',card.classList.toggle('flipped'))
+if(!seen.length&&matchMedia('(max-width:720px)').matches)render(0)
+else if(!seen.length)draw()
+else render(seen.at(-1))
+$('#collection div').innerHTML=deck.map(([n,p,k],i)=>'<section><img width="88" loading="lazy" alt="" src="assets/img/card-'+i+'.svg"><h3>'+n+'</h3><p>'+p+'</p><a href="'+route(k)+'">去看看 ↗</a></section>').join('')
 })()
