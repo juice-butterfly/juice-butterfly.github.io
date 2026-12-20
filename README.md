@@ -13,6 +13,9 @@ assets/
   js/site.js          details 深链展开 + scrollspy + 滚动渐入
   favicon.svg         爪印
   img/                项目截图（webp）+ 猫贴纸
+    parallax/         首尾双幕 2.5D 视差图层（共 7 张 WebP，约 0.29 MB）
+                      hero-z0-sky-day / hero-z0-sky-night / hero-z1-city-mid / hero-z3-window-cat-near
+                      contact-z0-night-sky / contact-z1-lights-mid / contact-z2-cat-lamp-near
   og/og-cover-2026.jpg  分享图（tools/og_cover.py 生成）
 tools/
   og_cover.py         OG 分享图生成（改文案后重跑）
@@ -26,6 +29,7 @@ run/                  （gitignore）截图基线与字体原始文件
 2. **OG 图文案变了 → 重跑 `python tools/og_cover.py`**。
 3. 设计令牌全在 `site.css` 的 `:root`，改色只动那里。
 4. 项目卡截图是真实产品图，与主题换色无关，别用生成图替代。
+5. 首尾双幕 2.5D 视差（`hero-stage` / `contact-stage`）采用零依赖原生 Edge-Clamped 滚动 + 鼠标景深，支持 `?reducedMotion=1` 与 `prefers-reduced-motion: reduce` 降级。深色模式一键入夜切换 `hero-z0-sky-day` ↔ `hero-z0-sky-night`。
 
 ## 字体
 

@@ -145,4 +145,68 @@ if(!seen.length&&matchMedia('(max-width:720px)').matches)render(0)
 else if(!seen.length)draw()
 else render(seen.at(-1))
 $('#collection div').innerHTML=deck.map(([n,p,k],i)=>'<section><img width="88" loading="lazy" alt="" src="assets/img/card-'+i+'.svg"><h3>'+n+'</h3><p>'+p+'</p><a href="'+route(k)+'">去看看 ↗</a></section>').join('')
+
+/* === Edge-Clamped 2.5D Multi-Plane Parallax Engine === */
+const reducedMotionQuery=matchMedia('(prefers-reduced-motion: reduce)')
+const reducedParam=new URLSearchParams(location.search).get('reducedMotion')==='1'
+const stages=many('[data-parallax-stage]')
+if(stages.length&&!reducedMotionQuery.matches&&!reducedParam){
+ const finePointer=matchMedia('(hover: hover) and (pointer: fine)').matches
+ const isMobile=()=>matchMedia('(max-width: 720px)').matches
+ const stageData=stages.map(el=>({
+  el,
+  visible:true,
+  layers:[...el.querySelectorAll('.p-layer')].map(layer=>({
+   el:layer,
+   scrollDepth:Number(layer.dataset.depthScroll||0),
+   mouseDepth:Number(layer.dataset.depthMouse||0),
+   x:0,y:0
+  }))
+ }))
+ let pointerX=0,pointerY=0,smoothX=0,smoothY=0,rafId=0
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v))
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(entries=>{
+   entries.forEach(en=>{
+    const hit=stageData.find(s=>s.el===en.target)
+    if(hit)hit.visible=en.isIntersecting
+   })
+   schedule()
+  },{rootMargin:'120px 0px'})
+  stageData.forEach(s=>io.observe(s.el))
+ }
+ function update(){
+  rafId=0
+  smoothX+=(pointerX-smoothX)*.08
+  smoothY+=(pointerY-smoothY)*.08
+  let needsMore=Math.abs(pointerX-smoothX)>.001||Math.abs(pointerY-smoothY)>.001
+  const mobScale=isMobile()?.42:1
+  stageData.forEach(s=>{
+   if(!s.visible)return
+   const rect=s.el.getBoundingClientRect()
+   const span=Math.max(1,innerHeight+rect.height)
+   const progress=clamp((innerHeight-rect.top)/span*2-1,-1,1)
+   const maxY=Math.min(rect.height*.048,46)
+   const maxX=Math.min(rect.width*.035,34)
+   s.layers.forEach(l=>{
+    const ty=clamp(progress*l.scrollDepth*115*mobScale+smoothY*(l.mouseDepth*.45),-maxY,maxY)
+    const tx=finePointer?clamp(smoothX*l.mouseDepth,-maxX,maxX):0
+    l.el.style.transform=`translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0)`
+   })
+  })
+  if(needsMore)schedule()
+ }
+ function schedule(){if(!rafId)rafId=requestAnimationFrame(update)}
+ addEventListener('scroll',schedule,{passive:true})
+ addEventListener('resize',schedule,{passive:true})
+ if(finePointer){
+  addEventListener('pointermove',e=>{
+   pointerX=clamp((e.clientX/Math.max(1,innerWidth))*2-1,-1,1)
+   pointerY=clamp((e.clientY/Math.max(1,innerHeight))*2-1,-1,1)
+   schedule()
+  },{passive:true})
+  addEventListener('pointerleave',()=>{pointerX=0;pointerY=0;schedule()},{passive:true})
+ }
+ schedule()
+}
 })()

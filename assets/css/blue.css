@@ -246,3 +246,79 @@ figcaption small{margin-left:11%}
 #pane .pic img{max-height:24dvh}
 #pane .kind{font-size:15px;margin-bottom:8px}
 }
+
+/* === 2.5D Multi-Plane Parallax Stages (nano-banana-parallax spec) === */
+.dock{position:fixed;top:16px;left:0;right:0;z-index:20;margin-top:0}
+.hero-stage{position:relative;width:100%;min-height:clamp(660px,100svh,940px);display:flex;flex-direction:column;justify-content:center;padding:96px 0 84px;overflow:clip;isolation:isolate;background:var(--base)}
+.hero-stage .p-stack,.contact-stage .p-stack{position:absolute;inset:0;overflow:clip;pointer-events:none;z-index:0}
+.p-layer{position:absolute;inset:-7%;will-change:transform;transform:translate3d(0,0,0)}
+.p-layer img{width:100%;height:100%;display:block;object-fit:cover;object-position:right 62%;user-select:none;-webkit-user-drag:none}
+.hero-stage .p-day,.hero-stage .p-mid-day{opacity:1;transition:opacity .7s ease}
+.hero-stage .p-night,.hero-stage .p-mid-night{opacity:0;transition:opacity .7s ease}
+:root[data-theme=dark] .hero-stage .p-day,:root[data-theme=dark] .hero-stage .p-mid-day{opacity:0}
+:root[data-theme=dark] .hero-stage .p-night,:root[data-theme=dark] .hero-stage .p-mid-night{opacity:1}
+.hero-stage .p-near{transition:filter .7s ease}
+:root[data-theme=dark] .hero-stage .p-near{filter:brightness(.80) contrast(1.06) saturate(.94)}
+.p-glow{background:radial-gradient(circle at 86% 62%,rgba(255,204,132,.34) 0%,rgba(255,188,112,.14) 16%,transparent 36%);opacity:0;transition:opacity .7s ease;mix-blend-mode:screen}
+:root[data-theme=dark] .hero-stage .p-glow,.p-glow.p-glow-on{opacity:1}
+.hero-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(245,249,255,.82) 0%,rgba(245,249,255,.46) 38%,transparent 64%)}
+:root[data-theme=dark] .hero-veil{background:linear-gradient(90deg,rgba(12,24,44,.76) 0%,rgba(12,24,44,.40) 38%,transparent 64%)}
+.hero-stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(100px,15vh,165px);z-index:2;pointer-events:none;background:linear-gradient(to bottom,transparent 0%,rgba(245,249,255,.72) 68%,var(--base) 100%);opacity:.92}
+:root[data-theme=dark] .hero-stage::after{background:linear-gradient(to bottom,transparent 0%,rgba(16,29,51,.76) 68%,var(--base) 100%);opacity:1}
+.welcome-grid{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,52%) minmax(0,48%);align-items:center;gap:24px}
+.hero-stage .hello small{box-shadow:0 6px 20px rgba(23,62,128,.08);border:1px solid var(--edge)}
+.hero-stage .actions a+a{box-shadow:0 6px 20px rgba(23,62,128,.06)}
+.cat-anchor{position:relative;align-self:end;justify-self:end;min-height:clamp(280px,42vh,420px);width:100%;pointer-events:none}
+.hero-stage #cat{position:absolute;right:1%;bottom:-42px;left:auto;width:auto;display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 7px;border-radius:999px;background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--edge);box-shadow:var(--shadow);transform:none;filter:none;pointer-events:auto;color:var(--ink);font-size:13px;font-weight:600;transition:transform .25s ease,box-shadow .25s ease}
+.hero-stage #cat img{width:30px;height:30px;border-radius:50%;object-fit:contain}
+.hero-stage #cat:hover{transform:translateY(-3px);color:var(--blue)}
+.hero-stage output{position:absolute;right:1%;bottom:16px;left:auto;max-width:260px;padding:12px 16px;background:var(--base);border:1px solid var(--edge);border-radius:16px;box-shadow:var(--shadow);font-size:14px;color:var(--ink);pointer-events:auto}
+.hero-stage .scroll{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:4;font-size:14px;color:var(--muted)}
+#awards{position:relative;z-index:4;margin-top:8px}
+
+/* Contact Night Parallax Stage */
+#contact.contact-stage{position:relative;overflow:clip;isolation:isolate;padding:110px 0 88px;background:#0d192d;color:white}
+.contact-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(13,25,45,.88) 0%,rgba(13,25,45,.58) 42%,rgba(13,25,45,.10) 72%,transparent 100%)}
+.contact-stage::before{content:"";position:absolute;left:0;right:0;top:0;height:90px;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(13,25,45,.55),transparent)}
+.contact-inner{position:relative;z-index:2}
+
+/* Short-height laptop viewport refinement (1366x768) */
+@media(max-height:800px) and (min-width:981px){
+  .hero-stage{min-height:100svh;padding:86px 0 58px}
+  .hero-stage .hello h1{font-size:clamp(50px,5.6vw,78px);margin:14px 0}
+  .hero-stage .hello .motto{font-size:19px;margin:14px 0 20px}
+  .hero-stage .scroll{bottom:14px}
+  .cat-anchor{min-height:240px}
+}
+
+@media(max-width:980px){
+  .dock{top:12px}
+  .hero-stage{padding:92px 0 74px}
+  .welcome-grid{grid-template-columns:minmax(0,58%) minmax(0,42%)}
+  .p-layer img{object-position:76% 62%}
+}
+
+@media(max-width:720px){
+  .dock{top:8px;margin-top:0}
+  .hero-stage{min-height:96svh;padding:82px 0 60px;justify-content:flex-start}
+  .welcome-grid{display:flex;flex-direction:column;align-items:stretch;gap:18px;flex:1}
+  .hero-veil{background:linear-gradient(180deg,rgba(245,249,255,.92) 0%,rgba(245,249,255,.72) 44%,rgba(245,249,255,.04) 68%,transparent 100%)}
+  :root[data-theme=dark] .hero-veil{background:linear-gradient(180deg,rgba(12,24,44,.90) 0%,rgba(12,24,44,.68) 44%,rgba(12,24,44,.06) 68%,transparent 100%)}
+  .p-layer{inset:-5%}
+  .hero-stage .p-layer img{object-position:76% 100%}
+  .hero-stage .p-near{top:auto;bottom:-4%;left:-16%;right:-6%;height:56%}
+  .hero-stage .p-near img{object-fit:contain;object-position:right bottom}
+  .cat-anchor{min-height:260px;margin-top:auto}
+  .hero-stage #cat{left:0;right:auto;bottom:14px}
+  .hero-stage output{left:0;right:auto;bottom:68px;max-width:85vw}
+  .hero-stage .scroll{bottom:14px}
+  #contact.contact-stage{padding:72px 0 260px}
+  .contact-veil{background:linear-gradient(180deg,rgba(13,25,45,.92) 0%,rgba(13,25,45,.76) 46%,rgba(13,25,45,.10) 76%,transparent 100%)}
+  .contact-stage .p-near{top:auto;bottom:-4%;left:-16%;right:-4%;height:62%}
+  .contact-stage .p-near img{object-fit:contain;object-position:right bottom}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .p-layer,.hero-stage .p-day,.hero-stage .p-night,.hero-stage .p-mid-day,.hero-stage .p-mid-night,.hero-stage .p-near,.p-glow{transition:none!important}
+  .p-layer{transform:none!important}
+}
