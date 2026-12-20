@@ -30,6 +30,12 @@ run/                  （gitignore）截图基线与字体原始文件
 3. 设计令牌全在 `site.css` 的 `:root`，改色只动那里。
 4. 项目卡截图是真实产品图，与主题换色无关，别用生成图替代。
 5. 首尾双幕 2.5D 视差（`hero-stage` / `contact-stage`）采用零依赖原生 Edge-Clamped 滚动 + 鼠标景深，支持 `?reducedMotion=1` 与 `prefers-reduced-motion: reduce` 降级。深色模式一键入夜切换 `hero-z0-sky-day` ↔ `hero-z0-sky-night`。
+6. V2 互动与 AI 检索：
+   - **问问窗边的猫**（`assets/js/ask.js`，快捷键 `Ctrl/⌘ + K`）：本地 BM25 中文二元组即时检索 + 零数据上传，知识库在 `assets/data/kb.json` 与 `kb-vec.bin`。
+   - **自托管语义模型**：`assets/models/bge-small-zh/`（Xenova/bge-small-zh-v1.5 量化版，约 23 MB）。
+   - **身份透镜**：支持 `?for=hr|pm|tech|peer` 直链，自动重排作品顺序并高亮对应简历。
+   - **机器可读档案**：根目录 `llms.txt` 与首页 `schema.org/Person` JSON-LD。
+   - 修改文案后重跑 `python tools/build_kb.py` 即可重新生成 `kb.json`、`kb-vec.bin` 和 `llms.txt`。
 
 ## 字体
 

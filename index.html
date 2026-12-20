@@ -1,9 +1,12 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>张国志 Juice · AI 产品与金融科技</title><meta name="description" content="张国志的个人空间，记录产品实践、金融科技、短片和游戏创作。"><meta property="og:image" content="https://juice-butterfly.github.io/assets/img/blue-window-cat.webp"><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/fonts/lxgw-regular.css"><link rel="stylesheet" href="assets/css/blue.css?v=7">
+<title>张国志 Juice · AI 产品与金融科技</title><meta name="description" content="张国志的个人空间，记录产品实践、金融科技、短片和游戏创作。"><meta property="og:image" content="https://juice-butterfly.github.io/assets/img/blue-window-cat.webp"><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/fonts/lxgw-regular.css"><link rel="stylesheet" href="assets/css/blue.css?v=10">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"张国志","alternateName":["Juice","Guozhi Zhang"],"url":"https://juice-butterfly.github.io/","email":"mailto:juice7butterfly@163.com","sameAs":["https://github.com/juice-butterfly"],"affiliation":{"@type":"CollegeOrUniversity","name":"中南财经政法大学"},"jobTitle":"AI 产品与金融科技方向学生","knowsAbout":["AI 产品经理","金融科技","参数化保险","期货趋势策略","原型开发","模型评测","AIGC 短片"]}
+</script>
 </head><body id="top">
 <div class="dock"><a class="logo" href="index.html"><img src="assets/img/cat-sticker.webp" alt="">Juice<span>.</span></a>
- <nav id="menu"><a href="#top">关于我</a><a href="#about">成长</a><a href="#experience">经历</a><a href="#work">作品</a><a href="#life">生活</a><a href="#contact">联系</a></nav><div class="controls"><button id="theme" aria-label="切换深浅色">☾</button><details id="cv"><summary>简历 PDF ↗</summary><div><a href="assets/resume-ai.pdf" target="_blank">AI 产品经理 ↗</a><a href="assets/resume-fintech.pdf" target="_blank">金融科技产品 ↗</a></div></details><button id="burger" aria-expanded="false" aria-controls="menu" aria-label="菜单">☰</button></div></div>
+ <nav id="menu"><a href="#top">关于我</a><a href="#about">成长</a><a href="#experience">经历</a><a href="#work">作品</a><a href="#life">生活</a><a href="#contact">联系</a></nav><div class="controls"><button type="button" id="ask-trigger" data-open-ask aria-label="问问窗边的猫（Ctrl+K）">问小猫 ✦</button><button id="theme" aria-label="切换深浅色">☾</button><details id="cv"><summary>简历 PDF ↗</summary><div><a href="assets/resume-ai.pdf" target="_blank">AI 产品经理 ↗</a><a href="assets/resume-fintech.pdf" target="_blank">金融科技产品 ↗</a></div></details><button id="burger" aria-expanded="false" aria-controls="menu" aria-label="菜单">☰</button></div></div>
 <main>
 <section class="welcome hero-stage" data-parallax-stage="hero">
 <div class="p-stack" aria-hidden="true">
@@ -27,6 +30,16 @@
 <button id="cat" aria-label="听小猫讲一件趣事"><img alt="" src="assets/img/cat-sticker.webp"><span>点我听趣事</span></button>
 <output hidden></output></div></div>
 <a class="scroll" href="#about">向下探索　↓</a></section>
+<section class="wrap lens-bar" aria-label="按身份查看">
+<div class="lens"><span>你是来看什么的？</span>
+<button type="button" data-lens="hr">招聘 / HR</button>
+<button type="button" data-lens="pm">产品负责人</button>
+<button type="button" data-lens="tech">技术面试官</button>
+<button type="button" data-lens="peer">同学 / 合作</button>
+<button type="button" class="lens-ask" data-open-ask>直接问小猫 ✦</button>
+</div>
+<div id="lens-note" aria-live="polite" hidden></div>
+</section>
 <aside id="awards" class="wrap" aria-label="团队成绩与校园身份">
 <a href="portfolio/index.html#rainproof"><b>ETH Wuhan</b>主赛道并列季军</a>
 <a href="portfolio/index.html#rainproof"><b>BOT Chain</b>Build Beyond 第三名</a>
@@ -82,4 +95,4 @@
 <a href="mailto:juice7butterfly@163.com">juice7butterfly@163.com ↗</a><a href="https://github.com/juice-butterfly">GitHub ↗</a><br>
 <a href="assets/resume-ai.pdf">AI 产品简历 ↗</a><a href="assets/resume-fintech.pdf">金融科技简历 ↗</a><p>© 张国志 · Juice</p></div></footer>
 <dialog id="preview"><div class="grip"><span id="counter"></span><button class="close" aria-label="关闭">×</button></div><div id="pane" tabindex="0"></div><div id="quick"></div><div class="pager"><button id="prev">← 上一个</button><button id="next">下一个 →</button></div></dialog>
-<dialog id="drawn"><button class="dismiss" aria-label="关闭卡片">×</button><div id="slot"></div><button class="primary" id="again">再抽一张 ✦</button></dialog><script src="assets/js/projects.js?v=4"></script><script src="assets/js/blue.js?v=5"></script></body></html>
+<dialog id="drawn"><button class="dismiss" aria-label="关闭卡片">×</button><div id="slot"></div><button class="primary" id="again">再抽一张 ✦</button></dialog><script src="assets/js/projects.js?v=4"></script><script src="assets/js/blue.js?v=6"></script><script src="assets/js/ask.js?v=3" defer></script></body></html>

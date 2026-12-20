@@ -1,0 +1,523 @@
+{
+  "model": "Xenova/bge-small-zh-v1.5 (quantized)",
+  "dim": 512,
+  "count": 56,
+  "chunks": [
+    {
+      "id": "faq-intro",
+      "type": "faq",
+      "title": "30 秒认识 Juice",
+      "text": "Juice 本名张国志，是中南财经政法大学 2025 级金融与计算机双学位实验班学生，也是 FMA 中南大分会会长。他主攻 AI 产品与金融科技方向，既写代码做原型（职引、未映先知），也做参数化保险与期货策略（雨证、正信杯、康衡保），还拍 4K AI 短片、做规则解谜游戏。",
+      "keywords": "你是谁 / 30 秒介绍一下他 / 自我介绍",
+      "href": "#about"
+    },
+    {
+      "id": "faq-job",
+      "type": "faq",
+      "title": "正在寻找什么机会",
+      "text": "Juice 目前正在寻找实习机会，重点关注 AI 产品经理和金融科技产品方向。页面右上角「简历 PDF」提供了 AI 产品经理和金融科技产品两个定向版本。",
+      "keywords": "在找实习吗 / 求职意向 / 岗位方向",
+      "href": "#contact"
+    },
+    {
+      "id": "faq-role",
+      "type": "faq",
+      "title": "他在团队里通常负责什么",
+      "text": "在产品与公益项目里他常负责需求访谈、流程拆解与核心原型（比如把暖阳公益首版重点移到拍摄前、给卓蔚宝贝设计七栏发布台）；在雨证团队里他是双人队长，负责定价、R2/R4 两条异常拒赔规则和链上合约；职引则是他从数据整理、开发到部署独立完成的。",
+      "keywords": "团队分工 / 负责什么 / 角色 / 贡献",
+      "href": "#work"
+    },
+    {
+      "id": "faq-fintech",
+      "type": "faq",
+      "title": "金融科技相关代表作",
+      "text": "主要有四个：雨证（外卖骑手参数化降雨险原型，ETH Wuhan 主赛道并列季军）、正信杯（玻璃与纯碱期货趋势交易策略与共享资金池回测）、康衡保（代谢综合征疾病险与 9 条路径 AI 随访模拟），以及长江证券·长小牛（仙侠题材 AIGC 金融科普短片，团队三等奖）。",
+      "keywords": "金融项目 / 金融科技 / 保险 / 期货 / 量化",
+      "href": "portfolio/index.html#rainproof"
+    },
+    {
+      "id": "faq-ai",
+      "type": "faq",
+      "title": "AI 与开发相关代表作",
+      "text": "代表作包括：职引（覆盖 19 个学院 89 条培养方案的学业职业规划平台）、未映先知（AI 漫剧投前评估平台，暂停了不准的播放量预测转做可回查诊断）、天机阁（用 200 条用例检查计算、6 项标准评估解读）、暖阳公益（拍摄前策划工具）和《五公里的糯米球》4K AI 短片。",
+      "keywords": "AI 项目 / 大模型 / 评测 / 全栈 / 独立开发",
+      "href": "portfolio/index.html#manju"
+    },
+    {
+      "id": "faq-contact",
+      "type": "faq",
+      "title": "如何联系 Juice",
+      "text": "可以直接发邮件到 juice7butterfly@163.com，或者在 GitHub（github.com/juice-butterfly）查看他的开源项目。两份定向简历（AI 产品经理 / 金融科技产品）都可以直接从导航栏或页脚下载。",
+      "keywords": "联系方式 / 邮箱 / GitHub / 简历",
+      "href": "#contact"
+    },
+    {
+      "id": "faq-creative",
+      "type": "faq",
+      "title": "短片与游戏创作",
+      "text": "除了做产品和金融，他还拍了一部关于记忆与陪伴的 4K AI 短片《五公里的糯米球》，并在 WOWLand 百校造岛活动里参与组织中南财大站（200 余人），同时做了一款中式悬疑规则解谜游戏《守灯须知》。",
+      "keywords": "短片 / 电影 / 游戏 / 兴趣 / 生活",
+      "href": "portfolio/index.html#shoudeng"
+    },
+    {
+      "id": "faq-decision",
+      "type": "faq",
+      "title": "他的代表性产品取舍",
+      "text": "在未映先知里，核查 118 部作品后发现按档位预测播放量的误差（39.9%）比直接取中位数（15.7%）还高，他主动建议暂停预测、把精力转向可回查的诊断；在正信杯共享资金池仿真里，40% 总仓收益更高，但他选了 35% 给节前保证金上调留出空间。",
+      "keywords": "产品取舍 / 反思 / 踩坑 / 印象最深",
+      "href": "portfolio/index.html#manju"
+    },
+    {
+      "id": "faq-awards",
+      "type": "faq",
+      "title": "获奖与校园经历",
+      "text": "他的团队获得过 ETH Wuhan 主赛道并列季军、BOT Chain Build Beyond 第三名、AI 向善提案挑战最佳落地奖、长江证券·长小牛团队三等奖。校内他是 2025 级双学位实验班成员、校级三等奖学金获得者、第二十八届 FMA 中南大分会会长，也曾去湖北荆州支教、在烟台市芝罘区街道办实习。",
+      "keywords": "获奖 / 荣誉 / 比赛 / 黑客松 / 社团 / 会长",
+      "href": "#awards"
+    },
+    {
+      "id": "skill-产品与调研",
+      "type": "skill",
+      "title": "技能 · 产品与调研",
+      "text": "Juice 在「产品与调研」方面涉猎：需求访谈、流程拆解、PRD 与原型设计、产品取舍、多端工作台设计。",
+      "keywords": "需求访谈 流程拆解 PRD 与原型设计 产品取舍 多端工作台设计",
+      "href": "#life"
+    },
+    {
+      "id": "skill-金融科技",
+      "type": "skill",
+      "title": "技能 · 金融科技",
+      "text": "Juice 在「金融科技」方面涉猎：参数化保险定价、期货趋势交易策略与回测、风险管理与保证金控制、疾病险随访模拟、链上多签与可复算规则。",
+      "keywords": "参数化保险定价 期货趋势交易策略与回测 风险管理与保证金控制 疾病险随访模拟 链上多签与可复算规则",
+      "href": "#life"
+    },
+    {
+      "id": "skill-AI 与开发",
+      "type": "skill",
+      "title": "技能 · AI 与开发",
+      "text": "Juice 在「AI 与开发」方面涉猎：独立全栈原型开发、剧本解析与视频抽帧服务、模型评测（200 条用例 + 6 项标准）、AIGC 短片制作、规则解谜游戏开发。",
+      "keywords": "独立全栈原型开发 剧本解析与视频抽帧服务 模型评测（200 条用例 + 6 项标准） AIGC 短片制作 规则解谜游戏开发",
+      "href": "#life"
+    },
+    {
+      "id": "proj-zhiyin-lead",
+      "type": "project",
+      "projectIndex": 0,
+      "title": "职引 · 大学生学业与职业规划平台",
+      "text": "职引把大学生从入学到求职要查的资料放在一起。学生选择专业和入学年份后，可以查看适用的培养方案、课程和竞赛，比较保研、考研、考公和留学的准备流程。 选定目标职业后，学生可以对照岗位要求安排下一学期的课、要考的证书和实习方向，还能用模拟面试和简历优化工具练习求职。",
+      "keywords": "职引 大学生学业与职业规划平台 产品与公益 独立开发与交付",
+      "href": "portfolio/index.html#zhiyin",
+      "badge": "产品与公益"
+    },
+    {
+      "id": "proj-zhiyin-role",
+      "type": "project",
+      "projectIndex": 0,
+      "title": "职引 · 他负责的部分",
+      "text": "在「职引」（独立开发与交付）中：我独立完成了培养方案整理、网站开发、AI 工具接入和部署。 成果：覆盖 19 个学院、89 条培养方案 · 在线演示采用示例数据",
+      "keywords": "职引 负责 分工 贡献 角色 成果 产品与公益",
+      "href": "portfolio/index.html#zhiyin",
+      "badge": "独立开发与交付"
+    },
+    {
+      "id": "proj-rainproof-lead",
+      "type": "project",
+      "projectIndex": 1,
+      "title": "雨证 · 外卖骑手参数化降雨险原型",
+      "text": "雨证是一款面向外卖骑手的降雨险原型，用降雨量作为雨天配送受影响的判断依据。骑手选择城市和保障时长后，系统按约定时段核对降雨数据。 系统交叉核验三路气象数据，按五条规则判断是否赔付。骑手可以查看判定理由，有争议时，第三方能从核验页调出数据复算。",
+      "keywords": "雨证 外卖骑手参数化降雨险原型 金融科技 双人团队队长 · 合约与定价",
+      "href": "portfolio/index.html#rainproof",
+      "badge": "金融科技"
+    },
+    {
+      "id": "proj-rainproof-role",
+      "type": "project",
+      "projectIndex": 1,
+      "title": "雨证 · 他负责的部分",
+      "text": "在「雨证」（双人团队队长 · 合约与定价）中：我带领两人团队设计产品，负责定价、赔付规则和链上合约。 成果：团队获 ETH WUHAN 主赛道并列季军、BOT Chain Build Beyond 第三名",
+      "keywords": "雨证 负责 分工 贡献 角色 成果 金融科技",
+      "href": "portfolio/index.html#rainproof",
+      "badge": "双人团队队长 · 合约与定价"
+    },
+    {
+      "id": "proj-manju-lead",
+      "type": "project",
+      "projectIndex": 2,
+      "title": "未映先知 · AI 漫剧投前评估平台",
+      "text": "未映先知帮助漫剧团队在投入整季制作费用前评估一个项目。制片人导入剧本或样片，系统分析剧情节奏、人物关系和情节停滞点，标出问题所在的场次和时间。 点击诊断结果可以回看对应的台词或画面。团队还能比较不同情景下的回本条件，结合评估报告决定直接开拍、改稿后再做，或暂停投入。",
+      "keywords": "未映先知 AI 漫剧投前评估平台 AI 与创作 产品诊断与后端开发",
+      "href": "portfolio/index.html#manju",
+      "badge": "AI 与创作"
+    },
+    {
+      "id": "proj-manju-role",
+      "type": "project",
+      "projectIndex": 2,
+      "title": "未映先知 · 他负责的部分",
+      "text": "在「未映先知」（产品诊断与后端开发）中：我核查了 118 部作品的数据，参与制定评估标准，并开发了剧本解析和视频抽帧服务。 成果：246 项自动化测试通过 · 测试覆盖系统功能，未验证播放量预测能力",
+      "keywords": "未映先知 负责 分工 贡献 角色 成果 AI 与创作",
+      "href": "portfolio/index.html#manju",
+      "badge": "产品诊断与后端开发"
+    },
+    {
+      "id": "proj-warm-lead",
+      "type": "project",
+      "projectIndex": 3,
+      "title": "暖阳公益 · 公益短视频策划与剪辑工具",
+      "text": "暖阳公益是为北京扬帆公益基金会的志愿者和剪辑师设计的视频工作台。走访前，工作人员在本地处理档案里的敏感信息，再根据真实材料生成脚本、采访提示和一页式拍摄单。 到了现场，志愿者可以逐项查看拍什么、怎么问、哪些内容不能拍。走访结束后，剪辑师用桌面工具切分和标记素材，导出剪映草稿，成片由机构终审。",
+      "keywords": "暖阳公益 公益短视频策划与剪辑工具 产品与公益 产品与需求负责人",
+      "href": "portfolio/index.html#warm",
+      "badge": "产品与公益"
+    },
+    {
+      "id": "proj-warm-role",
+      "type": "project",
+      "projectIndex": 3,
+      "title": "暖阳公益 · 他负责的部分",
+      "text": "在「暖阳公益」（产品与需求负责人）中：我负责需求访谈、拍摄策划和内容安全检查，队友负责桌面剪辑工具。 成果：北京扬帆公益基金会试用 · 脚本满分 14 分，至少 11 分且无报错才交机构审核",
+      "keywords": "暖阳公益 负责 分工 贡献 角色 成果 产品与公益",
+      "href": "portfolio/index.html#warm",
+      "badge": "产品与需求负责人"
+    },
+    {
+      "id": "proj-zhengxin-lead",
+      "type": "project",
+      "projectIndex": 4,
+      "title": "正信杯 · 玻璃与纯碱期货趋势交易策略",
+      "text": "这是两人团队为正信杯开发的商品期货量化策略。策略跟踪玻璃和纯碱的价格走势，通过多层条件筛选交易信号，决定何时开仓、何时退出。 交易信号出现后，系统按波动幅度计算手数，再检查单品种和组合的资金占用。团队在文华 8 中回测，并用共享资金池仿真比较不同仓位方案。",
+      "keywords": "正信杯 玻璃与纯碱期货趋势交易策略 金融科技 双人团队 · 复赛仓位优化与回测",
+      "href": "portfolio/index.html#zhengxin",
+      "badge": "金融科技"
+    },
+    {
+      "id": "proj-zhengxin-role",
+      "type": "project",
+      "projectIndex": 4,
+      "title": "正信杯 · 他负责的部分",
+      "text": "在「正信杯」（双人团队 · 复赛仓位优化与回测）中：队友提出交易信号。我主导复赛仓位和风控优化，组合历史回测最大回撤从 15.40% 降至 12.18%。 成果：团队初赛赛道第一 · 复赛组合历史回测夏普比率 1.43",
+      "keywords": "正信杯 负责 分工 贡献 角色 成果 金融科技",
+      "href": "portfolio/index.html#zhengxin",
+      "badge": "双人团队 · 复赛仓位优化与回测"
+    },
+    {
+      "id": "proj-khb-lead",
+      "type": "project",
+      "projectIndex": 5,
+      "title": "康衡保 · 代谢综合征疾病险与 AI 随访原型",
+      "text": "康衡保是一款把疾病保障和日常健康管理结合起来的保险产品原型。参保人录入五项代谢指标后，可以查看风险分级，获得适合自己的随访计划。 原型演示了参保人如何完成每日任务、记录打卡、定期复评，以及任务完成情况如何影响积分和模拟给付。需要进一步判断的情况交由人工复核。",
+      "keywords": "康衡保 代谢综合征疾病险与 AI 随访原型 金融科技 AI 随访原型设计与路演主讲",
+      "href": "portfolio/index.html#khb",
+      "badge": "金融科技"
+    },
+    {
+      "id": "proj-khb-role",
+      "type": "project",
+      "projectIndex": 5,
+      "title": "康衡保 · 他负责的部分",
+      "text": "在「康衡保」（AI 随访原型设计与路演主讲）中：我设计了 AI 随访原型，用 9 条模拟路径展示一年的变化，并主讲项目路演。 成果：分子实验室大学生保险模拟创业大赛 · 团队获逐月奖",
+      "keywords": "康衡保 负责 分工 贡献 角色 成果 金融科技",
+      "href": "portfolio/index.html#khb",
+      "badge": "AI 随访原型设计与路演主讲"
+    },
+    {
+      "id": "proj-jinyuan-lead",
+      "type": "project",
+      "projectIndex": 6,
+      "title": "金融学院就业服务 · 学院招聘与内推服务平台",
+      "text": "金融学院就业服务是职引接入学院学生平台后开发的就业模块。学生沿用原有账号进入平台，可以查找具体岗位、核对招聘原文，并按要求提交内推简历。 教师可以审核招聘信息、定向推荐岗位，集中收集内推材料。学生端和教师端共用同一份岗位信息，保留公告来源和审核记录。",
+      "keywords": "金融学院就业服务 学院招聘与内推服务平台 产品与公益 平台对接与数据整理",
+      "href": "portfolio/index.html#jinyuan",
+      "badge": "产品与公益"
+    },
+    {
+      "id": "proj-jinyuan-role",
+      "type": "project",
+      "projectIndex": 6,
+      "title": "金融学院就业服务 · 他负责的部分",
+      "text": "在「金融学院就业服务」（平台对接与数据整理）中：我负责平台对接、公告拆分、岗位审核与内推简历收集流程。 成果：8 项端到端测试通过 · 已交接运维",
+      "keywords": "金融学院就业服务 负责 分工 贡献 角色 成果 产品与公益",
+      "href": "portfolio/index.html#jinyuan",
+      "badge": "平台对接与数据整理"
+    },
+    {
+      "id": "proj-zhuowei-lead",
+      "type": "project",
+      "projectIndex": 7,
+      "title": "卓蔚宝贝 · 公益机构多平台发布工作台",
+      "text": "卓蔚宝贝发布工作台面向需要同时维护多个社交账号的公益机构。运营人员录入一次活动内容，即可在同一页对照七个平台的标题、正文和配图要求。 工作台会标出超长内容、缺失的英文稿和需要复核的表述。运营人员可以逐栏修改，确认后去各平台发送，账号和发布权限始终由机构保管。",
+      "keywords": "卓蔚宝贝 公益机构多平台发布工作台 产品与公益 团队成员 · 负责发布工作台",
+      "href": "portfolio/index.html#zhuowei",
+      "badge": "产品与公益"
+    },
+    {
+      "id": "proj-zhuowei-role",
+      "type": "project",
+      "projectIndex": 7,
+      "title": "卓蔚宝贝 · 他负责的部分",
+      "text": "在「卓蔚宝贝」（团队成员 · 负责发布工作台）中：我负责发布工作台的交互设计、平台规则校验和本地实现。 成果：13 项交互断言通过 · 团队提案获采纳并获最佳落地奖",
+      "keywords": "卓蔚宝贝 负责 分工 贡献 角色 成果 产品与公益",
+      "href": "portfolio/index.html#zhuowei",
+      "badge": "团队成员 · 负责发布工作台"
+    },
+    {
+      "id": "proj-financefilm-lead",
+      "type": "project",
+      "projectIndex": 8,
+      "title": "长小牛 · 仙侠题材 AIGC 金融科普短片",
+      "text": "《宗门弟子修仙爆仓后我独自飞升》是为长江证券「长小牛」比赛创作的金融科普短片，面向刚开始接触投资的大学生。 短片把借款滚息和储蓄积累写进同一个仙侠故事。观众跟着角色做选择，再对照画面里的利率和算式，看懂利息如何累积、借款成本如何变化。",
+      "keywords": "长小牛 仙侠题材 AIGC 金融科普短片 金融科技 双人团队队长 · 内容审校与验收",
+      "href": "portfolio/index.html#financefilm",
+      "badge": "金融科技"
+    },
+    {
+      "id": "proj-financefilm-role",
+      "type": "project",
+      "projectIndex": 8,
+      "title": "长小牛 · 他负责的部分",
+      "text": "在「长小牛」（双人团队队长 · 内容审校与验收）中：我担任双人团队队长，负责选题、金融知识审校、重拍安排与成片验收。 成果：长江证券「长小牛·投资启蒙季」团队三等奖",
+      "keywords": "长小牛 负责 分工 贡献 角色 成果 金融科技",
+      "href": "portfolio/index.html#financefilm",
+      "badge": "双人团队队长 · 内容审校与验收"
+    },
+    {
+      "id": "proj-xuanji-lead",
+      "type": "project",
+      "projectIndex": 9,
+      "title": "天机阁 · 四柱与印度占星排盘应用",
+      "text": "天机阁是一款面向传统命理爱好者的排盘与解读工具。用户输入出生信息，浏览器在本地计算中式四柱和印度占星盘，生成两套可对照查看的结果。 用户可以逐项阅读 AI 根据盘面生成的中文说明，也可以添加另一人的资料查看双方盘面的关系解读。",
+      "keywords": "天机阁 四柱与印度占星排盘应用 AI 与创作 独立开发",
+      "href": "portfolio/index.html#xuanji",
+      "badge": "AI 与创作"
+    },
+    {
+      "id": "proj-xuanji-role",
+      "type": "project",
+      "projectIndex": 9,
+      "title": "天机阁 · 他负责的部分",
+      "text": "在「天机阁」（独立开发）中：我独立完成排盘计算、页面开发和 AI 解读接入，分别测试计算和文字输出。 成果：200 条回归用例全部通过 · 仅验证排盘计算的一致性",
+      "keywords": "天机阁 负责 分工 贡献 角色 成果 AI 与创作",
+      "href": "portfolio/index.html#xuanji",
+      "badge": "独立开发"
+    },
+    {
+      "id": "proj-film-lead",
+      "type": "project",
+      "projectIndex": 10,
+      "title": "《五公里的糯米球》 · 关于记忆与陪伴的 4K AI 短片",
+      "text": "《五公里的糯米球》是一部约两分半钟的 AI 叙事短片。妻子总想吃五公里外的糯米球，丈夫陪她一次次出门，沿路记下熟悉的街景。 前半段由丈夫讲述这趟寻常的出门。直到妻子接过旁白，观众才逐渐明白，为什么他们要一遍遍走同一条路。",
+      "keywords": "《五公里的糯米球》 关于记忆与陪伴的 4K AI 短片 AI 与创作 独立创作 · 编剧、生成与后期",
+      "href": "portfolio/index.html#film",
+      "badge": "AI 与创作"
+    },
+    {
+      "id": "proj-film-role",
+      "type": "project",
+      "projectIndex": 10,
+      "title": "《五公里的糯米球》 · 他负责的部分",
+      "text": "在「《五公里的糯米球》」（独立创作 · 编剧、生成与后期）中：我独立完成故事改编、分镜、画面生成、配音和后期，制作了两版 4K 成片。 成果：独立完成两版 4K 成片 · 净投入约 16 小时",
+      "keywords": "《五公里的糯米球》 负责 分工 贡献 角色 成果 AI 与创作",
+      "href": "portfolio/index.html#film",
+      "badge": "独立创作 · 编剧、生成与后期"
+    },
+    {
+      "id": "proj-shoudeng-lead",
+      "type": "project",
+      "projectIndex": 11,
+      "title": "《守灯须知》 · 中式悬疑规则解谜游戏",
+      "text": "《守灯须知》是一款在造世界平台上线的叙事解谜游戏。玩家回到冬夜里的老宅，手里只有一张外婆留下的守灯须知，需要在天亮前弄清纸上的规矩。 玩家可以挪凳子、提灯照镜、到井边查记号。每个动作都会帮助理解纸背的批注，冬夜与夏日的场景转换逐步揭开这段家庭记忆。",
+      "keywords": "《守灯须知》 中式悬疑规则解谜游戏 AI 与创作 独立完成 · AI 辅助开发",
+      "href": "portfolio/index.html#shoudeng",
+      "badge": "AI 与创作"
+    },
+    {
+      "id": "proj-shoudeng-role",
+      "type": "project",
+      "projectIndex": 11,
+      "title": "《守灯须知》 · 他负责的部分",
+      "text": "在「《守灯须知》」（独立完成 · AI 辅助开发）中：我独立设计故事、场景和解谜流程，借助 AI 开发，在手机上完成试玩、修复和复测。 成果：个人独立完成 · 造世界平台审核通过并上线",
+      "keywords": "《守灯须知》 负责 分工 贡献 角色 成果 AI 与创作",
+      "href": "portfolio/index.html#shoudeng",
+      "badge": "独立完成 · AI 辅助开发"
+    },
+    {
+      "id": "exp-1",
+      "type": "experience",
+      "title": "2026.12 · 暖阳公益 · 拍摄策划",
+      "text": "走访结束后，缺的镜头很难补。我和队友把工作分成拍摄前的策划和拍摄后的剪辑，我负责前半段。",
+      "keywords": "经历 足迹 暖阳公益 · 拍摄策划 2026.12",
+      "href": "#experience",
+      "badge": "2026.12"
+    },
+    {
+      "id": "exp-2",
+      "type": "experience",
+      "title": "2026.11 · WOWLand 百校造百岛",
+      "text": "参与组织中南财大站活动，现场有 200 余人。我也做了一款规则解谜游戏，在手机上重走了老宅里的每一条路。",
+      "keywords": "经历 足迹 WOWLand 百校造百岛 2026.11",
+      "href": "#experience",
+      "badge": "2026.11"
+    },
+    {
+      "id": "exp-3",
+      "type": "experience",
+      "title": "2026.10 · ETH Wuhan 黑客松",
+      "text": "第一次参加黑客松。我和队友做了骑手降雨险原型「雨证」，团队获主赛道并列季军。",
+      "keywords": "经历 足迹 ETH Wuhan 黑客松 2026.10",
+      "href": "#experience",
+      "badge": "2026.10"
+    },
+    {
+      "id": "exp-4",
+      "type": "experience",
+      "title": "2026.09 · 具现 Realize · GP",
+      "text": "在武汉参与 AI 创作者活动，帮不同学校的同学对接项目、活动和合作机会。",
+      "keywords": "经历 足迹 具现 Realize · GP 2026.09",
+      "href": "#experience",
+      "badge": "2026.09"
+    },
+    {
+      "id": "exp-5",
+      "type": "experience",
+      "title": "2026.08 · 财税学院 · 发现未来",
+      "text": "参加实地调研。",
+      "keywords": "经历 足迹 财税学院 · 发现未来 2026.08",
+      "href": "#experience",
+      "badge": "2026.08"
+    },
+    {
+      "id": "exp-6",
+      "type": "experience",
+      "title": "2026.07 · FMA 中南大分会 · 会长",
+      "text": "负责分会运营，组织校内学术活动，整理竞赛资源。",
+      "keywords": "经历 足迹 FMA 中南大分会 · 会长 2026.07",
+      "href": "#experience",
+      "badge": "2026.07"
+    },
+    {
+      "id": "exp-7",
+      "type": "experience",
+      "title": "2026.07 · 湖北荆州 · 支教",
+      "text": "以志愿者教师的身份走进课堂。",
+      "keywords": "经历 足迹 湖北荆州 · 支教 2026.07",
+      "href": "#experience",
+      "badge": "2026.07"
+    },
+    {
+      "id": "exp-8",
+      "type": "experience",
+      "title": "2025.12 – 2026.02 · 烟台市芝罘区 · 街道办实习",
+      "text": "在烟台度过了一个实习的冬天。",
+      "keywords": "经历 足迹 烟台市芝罘区 · 街道办实习 2025.12 – 2026.02",
+      "href": "#experience",
+      "badge": "2025.12 – 2026.02"
+    },
+    {
+      "id": "card-0",
+      "type": "card",
+      "title": "档案卡 · 需求访谈",
+      "text": "志愿者离开现场后很难补拍。我把首版重点从自动剪辑移到拍摄前，让志愿者出发时就带上一页拍摄单。",
+      "keywords": "需求访谈 故事 档案卡 思考",
+      "href": "portfolio/index.html#warm",
+      "badge": "档案卡"
+    },
+    {
+      "id": "card-1",
+      "type": "card",
+      "title": "档案卡 · 流程设计",
+      "text": "同一篇活动回顾要发七个平台。我把它们排成七栏，缺英文稿的三栏先停下，最后由运营人员确认发送。",
+      "keywords": "流程设计 故事 档案卡 思考",
+      "href": "portfolio/index.html#zhuowei",
+      "badge": "档案卡"
+    },
+    {
+      "id": "card-2",
+      "type": "card",
+      "title": "档案卡 · 产品取舍",
+      "text": "比直接取中位数还不准的预测，能帮制片人做决定吗？我建议暂停预测，把精力花在能回查的诊断上。",
+      "keywords": "产品取舍 故事 档案卡 思考",
+      "href": "portfolio/index.html#manju",
+      "badge": "档案卡"
+    },
+    {
+      "id": "card-3",
+      "type": "card",
+      "title": "档案卡 · 独立开发",
+      "text": "同专业不同年级，必修课可能不一样。我给职引保留了每一届的培养方案。",
+      "keywords": "独立开发 故事 档案卡 思考",
+      "href": "portfolio/index.html#zhiyin",
+      "badge": "档案卡"
+    },
+    {
+      "id": "card-4",
+      "type": "card",
+      "title": "档案卡 · 模型评测",
+      "text": "200 条用例检查计算，6 项标准评估解读。",
+      "keywords": "模型评测 故事 档案卡 思考",
+      "href": "portfolio/index.html#xuanji",
+      "badge": "档案卡"
+    },
+    {
+      "id": "card-5",
+      "type": "card",
+      "title": "档案卡 · 数据整理",
+      "text": "一份公告里藏着多个岗位。我把公告按职位拆开，再把每条岗位链接回原文。",
+      "keywords": "数据整理 故事 档案卡 思考",
+      "href": "portfolio/index.html#jinyuan",
+      "badge": "档案卡"
+    },
+    {
+      "id": "card-6",
+      "type": "card",
+      "title": "档案卡 · 风险管理",
+      "text": "共享资金池仿真里，40% 总仓方案收益更高。我选了 35%，给节前保证金上调留出空间。",
+      "keywords": "风险管理 故事 档案卡 思考",
+      "href": "portfolio/index.html#zhengxin",
+      "badge": "档案卡"
+    },
+    {
+      "id": "card-7",
+      "type": "card",
+      "title": "档案卡 · 保险产品",
+      "text": "雨量达标但三路读数差异很大，该怎么办？我设计了异常判断规则，让复核人能查到每笔赔付的依据。",
+      "keywords": "保险产品 故事 档案卡 思考",
+      "href": "portfolio/index.html#rainproof",
+      "badge": "档案卡"
+    },
+    {
+      "id": "card-8",
+      "type": "card",
+      "title": "档案卡 · 模拟验证",
+      "text": "9 条模拟路径，把一年的随访放进几分钟的路演。",
+      "keywords": "模拟验证 故事 档案卡 思考",
+      "href": "portfolio/index.html#khb",
+      "badge": "档案卡"
+    },
+    {
+      "id": "card-9",
+      "type": "card",
+      "title": "档案卡 · 窗边的小猫",
+      "text": "首页的蓝色，取自这只猫窗外的天空。",
+      "keywords": "窗边的小猫 故事 档案卡 思考",
+      "href": "#top",
+      "badge": "档案卡"
+    },
+    {
+      "id": "card-10",
+      "type": "card",
+      "title": "档案卡 · 短片创作",
+      "text": "粗剪时，两个人一路走着，却看不出这段路为什么重要。后来我让妻子在结尾接过了旁白。",
+      "keywords": "短片创作 故事 档案卡 思考",
+      "href": "portfolio/index.html#film",
+      "badge": "档案卡"
+    },
+    {
+      "id": "card-11",
+      "type": "card",
+      "title": "档案卡 · 游戏与校园",
+      "text": "我参与组织了中南财大站的造岛活动，也做了一座自己的小岛。冬夜过去，院子里就到了夏天。",
+      "keywords": "游戏与校园 故事 档案卡 思考",
+      "href": "portfolio/index.html#shoudeng",
+      "badge": "档案卡"
+    }
+  ]
+}

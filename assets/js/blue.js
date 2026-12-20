@@ -33,8 +33,10 @@ legacy();addEventListener('hashchange',legacy)
 let fact=0
 $('#cat').onclick=()=>{
  const o=$('output')
- o.textContent=['我想做一只会记会议纪要的猫。','《守灯须知》的老宅，有冬天和夏天。','拍第一部 AI 短片时，我先用五秒镜头试了试成本。'][fact++%3]
- o.hidden=false;clearTimeout(o.timer);o.timer=setTimeout(()=>o.hidden=true,4500)
+ const lines=['我想做一只会记会议纪要的猫。','《守灯须知》的老宅，有冬天和夏天。','拍第一部 AI 短片时，我先用五秒镜头试了试成本。']
+ const i=fact++%3
+ o.textContent=lines[i]+(i===2?' 想知道更多？点「问小猫 ✦」问我。':'')
+ o.hidden=false;clearTimeout(o.timer);o.timer=setTimeout(()=>o.hidden=true,4800)
 }
 const tiles=many('.tile'),filters=many('.filters button')
 filters.forEach((b,i)=>b.onclick=()=>{
@@ -145,6 +147,81 @@ if(!seen.length&&matchMedia('(max-width:720px)').matches)render(0)
 else if(!seen.length)draw()
 else render(seen.at(-1))
 $('#collection div').innerHTML=deck.map(([n,p,k],i)=>'<section><img width="88" loading="lazy" alt="" src="assets/img/card-'+i+'.svg"><h3>'+n+'</h3><p>'+p+'</p><a href="'+route(k)+'">去看看 ↗</a></section>').join('')
+
+/* === 身份透镜（?for=hr|pm|tech|peer + localStorage 持久化 + 作品重排） === */
+const LENS={
+ hr:{
+  tag:'招聘 / HR 视角',
+  text:'中南财大 2025 级金融与计算机双学位实验班，校级三等奖学金、FMA 分会会长。团队拿过 ETH Wuhan 主赛道并列季军、BOT Chain 第三名、AI 向善最佳落地奖与长江证券团队三等奖。两份定向简历（AI 产品 / 金融科技）均在右上角可直接下载。',
+  order:[0,1,2,3,5,4,6,7,8,9,10,11],
+  cv:'ai'
+ },
+ pm:{
+  tag:'产品负责人视角',
+  text:'擅长从真实痛点做取舍：暖阳公益里把首版重点从自动剪辑移回拍摄前清单；未映先知里发现预测误差（39.9%）高于中位数（15.7%），主动暂停预测改做可回查诊断；卓蔚宝贝把七平台发布收进一屏工作台。',
+  order:[2,3,0,7,1,5,6,4,8,9,10,11],
+  cv:'ai'
+ },
+ tech:{
+  tag:'技术面试官视角',
+  text:'能把想法独立做成上线原型：职引（19 学院 89 条培养方案全栈交付）、雨证（BOT Chain 主网合约 + R1–R5 可复算规则 + 17 项检查）、未映先知（剧本解析与视频抽帧服务，246 项测试）与天机阁（200 条用例评测）。',
+  order:[1,0,2,9,4,5,6,3,7,11,8,10],
+  cv:'fintech'
+ },
+ peer:{
+  tag:'同学 / 合作视角',
+  text:'也爱拍短片、做游戏和办活动：拍过 4K AI 短片《五公里的糯米球》和仙侠科普短片《长小牛》，参与组织中南财大站造岛活动（200 余人）并做了规则解谜游戏《守灯须知》。有好点子欢迎随时来聊。',
+  order:[11,10,8,1,0,3,2,9,7,6,5,4],
+  cv:'ai'
+ }
+}
+const lensBtns=many('[data-lens]')
+const lensNote=$('#lens-note')
+const gallery=$('.gallery')
+function applyLens(key,syncUrl=true){
+ if(!LENS[key]){
+  lensBtns.forEach(b=>b.setAttribute('aria-pressed','false'))
+  if(lensNote)lensNote.hidden=true
+  many('#cv a').forEach(a=>a.classList.remove('lens-hi'))
+  return
+ }
+ const cfg=LENS[key]
+ lensBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lens===key))
+ if(lensNote){
+  lensNote.hidden=false
+  lensNote.innerHTML=`<b>${cfg.tag}</b><p>${cfg.text}</p><a href="assets/resume-${cfg.cv}.pdf" target="_blank" rel="noopener">推荐先看：${cfg.cv==='ai'?'AI 产品经理简历':'金融科技产品简历'} ↗</a>`
+ }
+ // Reorder gallery tiles smoothly
+ if(gallery){
+  cfg.order.forEach(idx=>{
+   const t=gallery.querySelector(`.tile[data-i="${idx}"]`)
+   if(t)gallery.append(t)
+  })
+ }
+ many('#cv a').forEach(a=>{
+  a.classList.toggle('lens-hi',a.getAttribute('href').includes(`resume-${cfg.cv}.pdf`))
+ })
+ storage.put('juice-lens',key)
+ if(syncUrl){
+  const u=new URL(location.href)
+  u.searchParams.set('for',key)
+  history.replaceState(null,'',u)
+ }
+}
+lensBtns.forEach(b=>b.onclick=()=>{
+ const active=b.getAttribute('aria-pressed')==='true'
+ if(active){
+  storage.put('juice-lens','')
+  const u=new URL(location.href);u.searchParams.delete('for');history.replaceState(null,'',u)
+  applyLens('',false)
+  if(gallery){for(let i=0;i<12;i++){const t=gallery.querySelector(`.tile[data-i="${i}"]`);if(t)gallery.append(t)}}
+ }else{
+  applyLens(b.dataset.lens,true)
+ }
+})
+const urlLens=new URLSearchParams(location.search).get('for')
+const initLens=LENS[urlLens]?urlLens:storage.get('juice-lens')
+if(initLens&&LENS[initLens])applyLens(initLens,false)
 
 /* === Edge-Clamped 2.5D Multi-Plane Parallax Engine === */
 const reducedMotionQuery=matchMedia('(prefers-reduced-motion: reduce)')
