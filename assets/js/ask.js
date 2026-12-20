@@ -69,7 +69,7 @@ dlg.id='ask-dialog'
 dlg.setAttribute('aria-label','问问窗边的猫')
 dlg.innerHTML=`
 <div class="ask-head">
- <div class="ask-brand"><img src="assets/img/cat-sticker.webp" alt=""><div><strong>问问窗边的猫</strong><small id="ask-mode">本地知识库 · 零数据上传</small></div></div>
+ <div class="ask-brand"><img src="assets/img/cat-sticker.webp" alt=""><div><strong>问问窗边的猫</strong><small id="ask-mode">本地 BM25 检索 · 56 条结构化档案 · 零数据上传</small></div></div>
  <button type="button" class="ask-close" aria-label="关闭">×</button>
 </div>
 <form class="ask-form" id="ask-form">
@@ -78,7 +78,7 @@ dlg.innerHTML=`
 </form>
 <div class="ask-presets" id="ask-presets">${PRESETS.map(q=>`<button type="button" data-q="${q}">${q}</button>`).join('')}</div>
 <div class="ask-body" id="ask-body" aria-live="polite"></div>
-<div class="ask-foot"><span>你的问题不会离开这台设备</span><span>快捷键 <kbd>Ctrl</kbd>+<kbd>K</kbd> / <kbd>⌘K</kbd></span></div>`
+<div class="ask-foot"><span>你的问题不会离开这台设备 · 语义模型按需 Opt-in</span><span>快捷键 <kbd>Ctrl</kbd>+<kbd>K</kbd> / <kbd>⌘K</kbd></span></div>`
 document.body.append(dlg)
 
 const input=dlg.querySelector('#ask-input')
@@ -129,7 +129,7 @@ function cosineAll(qvec){
 /* 若已部署 assets/js/vendor/transformers.min.js 则设为 true 自动启用浏览器端 ONNX 语义向量 */
 const ENABLE_ONNX_RUNTIME=false
 async function maybeLoadSemantic(){
- if(!ENABLE_ONNX_RUNTIME){semState='fallback';modeEl.textContent='本地关键词检索（零数据上传）';return}
+ if(!ENABLE_ONNX_RUNTIME){semState='fallback';modeEl.textContent='本地 BM25 检索 · 56 条结构化档案 · 零数据上传';return}
  if(semState!=='idle')return
  if(navigator.connection&&navigator.connection.saveData){semState='fallback';return}
  semState='loading'

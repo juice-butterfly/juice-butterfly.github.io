@@ -39,11 +39,34 @@ $('#cat').onclick=()=>{
  o.hidden=false;clearTimeout(o.timer);o.timer=setTimeout(()=>o.hidden=true,4800)
 }
 const tiles=many('.tile'),filters=many('.filters button')
-filters.forEach((b,i)=>b.onclick=()=>{
- filters.forEach(x=>x.setAttribute('aria-pressed',x===b))
- tiles.forEach(t=>t.hidden=i!==0&&Number(t.dataset.group)!==i-1)
- $('.gallery').classList.toggle('filtered',!!i)
-})
+const moreBtn=$('#toggle-more-work')
+const FEATURED_IDS=[0,1,2,4] // 职引、雨证、未映先知、正信杯
+let expandedAll=false
+function applyWorkFilter(filterIdx){
+ filters.forEach((x,idx)=>x.setAttribute('aria-pressed',idx===filterIdx))
+ const g=$('.gallery')
+ if(filterIdx===0){
+  // 精选 4：展示当前顺序前 4 张（无透镜时默认 FEATURED_IDS）
+  const visibleSet=lensActive?new Set(many('.tile').slice(0,4)):new Set(FEATURED_IDS.map(id=>g.querySelector(`.tile[data-i="${id}"]`)))
+  many('.tile').forEach(t=>{t.hidden=!visibleSet.has(t)})
+  g.classList.add('filtered')
+  if(moreBtn){moreBtn.hidden=false;moreBtn.textContent='展开其余 8 个探索项目 ＋'}
+  expandedAll=false
+ }else if(filterIdx===1){
+  many('.tile').forEach(t=>{t.hidden=false})
+  g.classList.remove('filtered')
+  if(moreBtn){moreBtn.hidden=false;moreBtn.textContent='收起回精选 4 个项目 －'}
+  expandedAll=true
+ }else{
+  const targetGroup=filterIdx-2
+  many('.tile').forEach(t=>{t.hidden=Number(t.dataset.group)!==targetGroup})
+  g.classList.add('filtered')
+  if(moreBtn)moreBtn.hidden=true
+  expandedAll=false
+ }
+}
+filters.forEach((b,i)=>b.onclick=()=>applyWorkFilter(i))
+if(moreBtn)moreBtn.onclick=()=>applyWorkFilter(expandedAll?0:1)
 const dialog=$('#preview'),pane=$('#pane'),photos=many('[data-photo]')
 let list=[],at=0,album=false
 function show(offset=0){
@@ -148,29 +171,30 @@ else if(!seen.length)draw()
 else render(seen.at(-1))
 $('#collection div').innerHTML=deck.map(([n,p,k],i)=>'<section><img width="88" loading="lazy" alt="" src="assets/img/card-'+i+'.svg"><h3>'+n+'</h3><p>'+p+'</p><a href="'+route(k)+'">去看看 ↗</a></section>').join('')
 
-/* === 身份透镜（?for=hr|pm|tech|peer + localStorage 持久化 + 作品重排） === */
+/* === 身份透镜（?for=hr|pm|tech|peer + localStorage 持久化 + 动词+数字极简总结） === */
+let lensActive=false
 const LENS={
  hr:{
   tag:'招聘 / HR 视角',
-  text:'中南财大 2025 级金融与计算机双学位实验班，校级三等奖学金、FMA 分会会长。团队拿过 ETH Wuhan 主赛道并列季军、BOT Chain 第三名、AI 向善最佳落地奖与长江证券团队三等奖。两份定向简历（AI 产品 / 金融科技）均在右上角可直接下载。',
-  order:[0,1,2,3,5,4,6,7,8,9,10,11],
+  text:'2025 级金融×计算机双学位，校级三等奖学金，FMA 中南大分会会长。带队拿下 ETH Wuhan 季军、BOT Chain 第三名、AI 向善最佳落地奖、长江证券三等奖；右上角常驻 AI 产品 / 金融科技两份 PDF 简历。',
+  order:[0,1,2,4,3,5,6,7,8,9,10,11],
   cv:'ai'
  },
  pm:{
   tag:'产品负责人视角',
-  text:'擅长从真实痛点做取舍：暖阳公益里把首版重点从自动剪辑移回拍摄前清单；未映先知里发现预测误差（39.9%）高于中位数（15.7%），主动暂停预测改做可回查诊断；卓蔚宝贝把七平台发布收进一屏工作台。',
-  order:[2,3,0,7,1,5,6,4,8,9,10,11],
+  text:'暖阳公益砍掉首版自动剪辑，前置为手机拍摄单；未映先知核查 118 部作品，发现预测误差（39.9%）高于中位数（15.7%），叫停预测改做可回查诊断；卓蔚宝贝把 7 平台发布收进一屏工作台。',
+  order:[2,3,0,7,1,4,5,6,8,9,10,11],
   cv:'ai'
  },
  tech:{
   tag:'技术面试官视角',
-  text:'能把想法独立做成上线原型：职引（19 学院 89 条培养方案全栈交付）、雨证（BOT Chain 主网合约 + R1–R5 可复算规则 + 17 项检查）、未映先知（剧本解析与视频抽帧服务，246 项测试）与天机阁（200 条用例评测）。',
-  order:[1,0,2,9,4,5,6,3,7,11,8,10],
+  text:'独立交付职引（19 学院 89 条培养方案）；雨证部署 BOT Chain 主网合约，写出 R1–R5 确定性判定与 17 项检查；未映先知搭建剧本解析与抽帧服务（246 项测试）；天机阁完成 200 条用例评测。',
+  order:[1,0,2,4,9,5,6,3,7,11,8,10],
   cv:'fintech'
  },
  peer:{
   tag:'同学 / 合作视角',
-  text:'也爱拍短片、做游戏和办活动：拍过 4K AI 短片《五公里的糯米球》和仙侠科普短片《长小牛》，参与组织中南财大站造岛活动（200 余人）并做了规则解谜游戏《守灯须知》。有好点子欢迎随时来聊。',
+  text:'拍 4K AI 短片《五公里的糯米球》与仙侠科普《长小牛》；参与组织中南财大站百校造岛活动（200+ 人），开发规则解谜游戏《守灯须知》。有新点子直接发邮件或点「问小猫」。',
   order:[11,10,8,1,0,3,2,9,7,6,5,4],
   cv:'ai'
  }
@@ -180,18 +204,20 @@ const lensNote=$('#lens-note')
 const gallery=$('.gallery')
 function applyLens(key,syncUrl=true){
  if(!LENS[key]){
+  lensActive=false
   lensBtns.forEach(b=>b.setAttribute('aria-pressed','false'))
   if(lensNote)lensNote.hidden=true
   many('#cv a').forEach(a=>a.classList.remove('lens-hi'))
+  applyWorkFilter(0)
   return
  }
+ lensActive=true
  const cfg=LENS[key]
  lensBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lens===key))
  if(lensNote){
   lensNote.hidden=false
   lensNote.innerHTML=`<b>${cfg.tag}</b><p>${cfg.text}</p><a href="assets/resume-${cfg.cv}.pdf" target="_blank" rel="noopener">推荐先看：${cfg.cv==='ai'?'AI 产品经理简历':'金融科技产品简历'} ↗</a>`
  }
- // Reorder gallery tiles smoothly
  if(gallery){
   cfg.order.forEach(idx=>{
    const t=gallery.querySelector(`.tile[data-i="${idx}"]`)
@@ -207,14 +233,15 @@ function applyLens(key,syncUrl=true){
   u.searchParams.set('for',key)
   history.replaceState(null,'',u)
  }
+ applyWorkFilter(0)
 }
 lensBtns.forEach(b=>b.onclick=()=>{
  const active=b.getAttribute('aria-pressed')==='true'
  if(active){
   storage.put('juice-lens','')
   const u=new URL(location.href);u.searchParams.delete('for');history.replaceState(null,'',u)
-  applyLens('',false)
   if(gallery){for(let i=0;i<12;i++){const t=gallery.querySelector(`.tile[data-i="${i}"]`);if(t)gallery.append(t)}}
+  applyLens('',false)
  }else{
   applyLens(b.dataset.lens,true)
  }
@@ -222,6 +249,7 @@ lensBtns.forEach(b=>b.onclick=()=>{
 const urlLens=new URLSearchParams(location.search).get('for')
 const initLens=LENS[urlLens]?urlLens:storage.get('juice-lens')
 if(initLens&&LENS[initLens])applyLens(initLens,false)
+else applyWorkFilter(0)
 
 /* === Edge-Clamped 2.5D Multi-Plane Parallax Engine === */
 const reducedMotionQuery=matchMedia('(prefers-reduced-motion: reduce)')
